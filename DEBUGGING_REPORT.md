@@ -167,6 +167,59 @@ res.json(result.rows[0]);
 
 ---
 
+### Bug #6: User Model Schema Mismatch
+**Location**: `src/models/user.ts`
+
+**Description**: User model defined `username` field but database schema uses `email`.
+
+**Impact**: Type definitions don't match actual database structure, causing confusion and potential runtime errors.
+
+**How Found**: Code review during controller implementation.
+
+**Fix**: Updated User type to use `email` instead of `username`.
+
+**Before:**
+```typescript
+export type User = {
+  id: string;
+  username: string;
+  password: string;
+  created_at: Date;
+};
+```
+
+**After:**
+```typescript
+export type User = {
+  id: string;
+  email: string;
+  password: string;
+  created_at: Date;
+};
+```
+
+---
+
+## Architecture Improvements
+
+### Controllers and Services Implementation
+**Requirement**: Assessment required controllers and services layers (Task #5).
+
+**What was done**:
+- Created `src/services/` with `authService.ts` and `userService.ts`
+- Created `src/controllers/` with `authController.ts` and `profileController.ts`
+- Moved business logic from routes to services
+- Controllers handle request/response, services handle business logic
+- Routes now only define endpoints and wire up controllers
+
+**Benefits**:
+- Separation of concerns
+- Easier to test
+- Business logic reusable
+- Cleaner code organization
+
+---
+
 ## Debugging Process
 
 **Environment Setup**
